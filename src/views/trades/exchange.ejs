@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+
+<h1>Wymiana przedmiotów</h1>
+
+<form action="/exchange" method="POST">
+  <div>
+    <label>ID twojego przedmiotu</label><br>
+    <input type="number" name="myItemId">
+  </div>
+  <div>
+    <label>Login drugiego użytkownika</label><br>
+    <input type="text" name="otherUserUsername">
+  </div>
+  <div>
+    <label>ID przedmiotu drugiego użytkownika</label><br>
+    <input type="number" name="otherItemId">
+  </div>
+  <button type="submit">Wymień</button>
+</form>

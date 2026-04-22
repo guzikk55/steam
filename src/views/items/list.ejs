@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+
+<h1>Wszystkie przedmioty</h1>
+
+<ul>
+  <% items.forEach(item => { %>
+    <li>
+      <strong><%= item.name %></strong>
+      | Cena: <%= item.price %>
+      | Właściciel: <%= item.owner_username || 'sklep' %>
+      | Sklep: <%= item.in_store ? 'tak' : 'nie' %>
+    </li>
+  <% }) %>
+</ul>

@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+
+<h1>Moje przedmioty</h1>
+
+<p>Użytkownik: <%= user.username %></p>
+<p>Saldo: <%= user.balance %></p>
+
+<ul>
+  <% items.forEach(item => { %>
+    <li>
+      <strong><%= item.name %></strong>
+      | Cena: <%= item.price %>
+      | ID: <%= item.id %>
+    </li>
+  <% }) %>
+</ul>

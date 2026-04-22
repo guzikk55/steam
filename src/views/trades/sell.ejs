@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+
+<h1>Sprzedaż przedmiotu</h1>
+
+<form action="/sell" method="POST">
+  <div>
+    <label>ID twojego przedmiotu</label><br>
+    <input type="number" name="itemId">
+  </div>
+  <div>
+    <label>Login kupującego</label><br>
+    <input type="text" name="buyerUsername">
+  </div>
+  <div>
+    <label>Cena</label><br>
+    <input type="number" step="0.01" name="price">
+  </div>
+  <button type="submit">Sprzedaj</button>
+</form>

@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<h1>Platforma handlu przedmiotami z gier</h1>
+
+<% if (!currentUser) { %>
+  <p>Najpierw się zaloguj albo załóż konto.</p>
+<% } else { %>
+  <h2>Przedmioty w sklepie</h2>
+  <% if (items.length === 0) { %>
+    <p>Brak przedmiotów w sklepie.</p>
+  <% } %>
+  <ul>
+    <% items.forEach(item => { %>
+      <li>
+        <strong><%= item.name %></strong>
+        Cena: <%= item.price %>
+        <form action="/buy/<%= item.id %>" method="POST" style="display:inline;">
+          <button type="submit">Kup</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+
+  <h2>Moje przedmioty</h2>
+  <% if (userItems.length === 0) { %>
+    <p>Nie masz żadnych przedmiotów.</p>
+  <% } %>
+  <ul>
+    <% userItems.forEach(item => { %>
+      <li><%= item.name %></li>
+    <% }) %>
+  </ul>
+<% } %>

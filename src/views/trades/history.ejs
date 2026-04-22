@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+
+<h1>Historia transakcji</h1>
+
+<ul>
+  <% transactions.forEach(t => { %>
+    <li>
+      <strong><%= t.type %></strong>
+      | przedmiot: <%= t.item_name || 'brak' %>
+      <% if (t.item_name_2) { %>
+        | drugi przedmiot: <%= t.item_name_2 %>
+      <% } %>
+      | od: <%= t.from_username || 'sklep' %>
+      | do: <%= t.to_username || 'sklep' %>
+      | kwota: <%= t.amount %>
+      | data: <%= t.created_at %>
+    </li>
+  <% }) %>
+</ul>
+

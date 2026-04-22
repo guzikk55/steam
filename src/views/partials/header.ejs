@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platforma handlu przedmiotami</title>
+</head>
+<body>
+  <nav>
+    <a href="/">Strona główna</a> |
+    <a href="/catalog">Wszystkie przedmioty</a> |
+    <% if (currentUser) { %>
+      <a href="/my-items">Moje przedmioty</a> |
+      <a href="/sell">Sprzedaż</a> |
+      <a href="/exchange">Wymiana</a> |
+      <a href="/history">Historia</a> |
+      <a href="/logout">Wyloguj</a>
+    <% } else { %>
+      <a href="/login">Logowanie</a> |
+      <a href="/register">Rejestracja</a>
+    <% } %>
+  </nav>
+  <hr>
+  <% if (currentUser) { %>
+    <p>Zalogowany: <strong><%= currentUser.username %></strong> | Saldo: <%= currentUser.balance %></p>
+  <% } %>
